@@ -155,7 +155,8 @@ export default function ListServicePage({ apiBase }) {
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchServices();
-  }, [fetchServices]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   function convertSlotsForUI(slotStrings = []) {
     return (slotStrings || []).map((s, idx) => {
