@@ -45,11 +45,10 @@ const doctorSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
-doctorSchema.pre("save", async function (next) {
-  if (!this.isModified("password")) return next();
+doctorSchema.pre("save", async function () {
+  if (!this.isModified("password")) return;
   this.password = await bcrypt.hash(this.password, 10);
   if (!this.isNew) this.tokenVersion = (this.tokenVersion || 0) + 1;
-  next();
 });
 
 doctorSchema.methods.comparePassword = function (candidate) {
