@@ -399,58 +399,29 @@ export const createAppointment = async (req, res) => {
 
 export async function reconcileAppointmentFromSession(session) {
   const session_id = session.id;
+  if (!session_id || session.payment_status !== "paid") return null;
 
-  let appt = await Appointment.findOneAndUpdate(
-    { sessionId: session_id },
+  const appt = await Appointment.findOne({ sessionId: session_id });
+  if (!appt) return null;
+
+  if (Math.round((session.amount_total || 0) / 100) !== appt.fees) return null;
+
+  const updated = await Appointment.findOneAndUpdate(
+    {
+      _id: appt._id,
+      "payment.status": { $ne: "Paid" },
+      status: { $nin: ["Canceled", "Completed"] },
+    },
     {
       "payment.status": "Paid",
-      "payment.providerId":
-        session.payment_intent || session.payment_intent_id || null,
+      "payment.providerId": session.payment_intent || null,
       status: "Confirmed",
       paidAt: new Date(),
     },
     { new: true },
   );
 
-  if (!appt) {
-    const meta = session.metadata || {};
-    if (meta.doctorId && meta.mobile && meta.patientName) {
-      appt = await Appointment.findOneAndUpdate(
-        {
-          doctorId: meta.doctorId,
-          mobile: meta.mobile,
-          patientName: meta.patientName,
-          fees: Math.round((session.amount_total || 0) / 100) || undefined,
-        },
-        {
-          "payment.status": "Paid",
-          "payment.providerId": session.payment_intent || null,
-          status: "Confirmed",
-          paidAt: new Date(),
-          sessionId: session_id,
-        },
-        { new: true },
-      );
-    }
-  }
-
-  if (!appt) {
-    const amount = Math.round((session.amount_total || 0) / 100);
-    const fifteenAgo = new Date(Date.now() - 1000 * 60 * 15);
-    appt = await Appointment.findOneAndUpdate(
-      { fees: amount, createdAt: { $gte: fifteenAgo } },
-      {
-        "payment.status": "Paid",
-        "payment.providerId": session.payment_intent || null,
-        status: "Confirmed",
-        paidAt: new Date(),
-        sessionId: session_id,
-      },
-      { new: true },
-    );
-  }
-
-  return appt;
+  return updated || appt;
 }
 
 export const confirmPayment = async (req, res) => {
@@ -561,16 +532,6 @@ export const updateAppointment = async (req, res) => {
   }
 };
 
-// ─── Admin status override ───
-// Unlike updateAppointment (doctorAuth-gated, doctor can edit their own
-// appointment's status/date/time/notes), this is a narrower, admin-only
-// path: it can ONLY change `status` — no reschedule, no notes — so admin
-// can't use this route to silently alter appointment details, only to
-// correct/override the workflow status (e.g. mark something Completed if a
-// doctor forgot, or reopen a wrongly-cancelled appointment). Every change
-// here is tagged with which admin made it, separate from the doctor's own
-// status changes, so the audit trail always shows who actually touched a
-// given appointment's status and when.
 export const updateAppointmentStatusAdmin = async (req, res) => {
   try {
     const { id } = req.params;
