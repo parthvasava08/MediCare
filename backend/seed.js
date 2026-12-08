@@ -28,7 +28,7 @@ const doctors = [
     rating: 4.9,
     patients: "2k+",
     success: "98%",
-    imageUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=sarah",
+    imageUrl: "",
     schedule: {
       [day(1)]: ["09:00 AM", "10:00 AM", "11:30 AM", "12:30 PM"],
       [day(2)]: ["02:00 PM", "03:30 PM", "05:00 PM"],
@@ -51,7 +51,7 @@ const doctors = [
     rating: 4.5,
     patients: "1.8k+",
     success: "89%",
-    imageUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=michael",
+    imageUrl: "",
     schedule: {
       [day(1)]: ["10:00 AM", "11:00 AM"],
       [day(2)]: ["03:00 PM", "04:30 PM"],
@@ -72,7 +72,7 @@ const doctors = [
     rating: 4.8,
     patients: "3.2k+",
     success: "97%",
-    imageUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=emily",
+    imageUrl: "",
     schedule: {
       [day(1)]: ["09:30 AM", "11:00 AM"],
       [day(2)]: ["01:30 PM", "03:00 PM"],
@@ -93,7 +93,7 @@ const doctors = [
     rating: 4.6,
     patients: "1.5k+",
     success: "92%",
-    imageUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=james",
+    imageUrl: "",
     schedule: {
       [day(1)]: ["10:30 AM"],
       [day(2)]: ["12:00 PM", "03:00 PM"],
@@ -114,7 +114,7 @@ const doctors = [
     rating: 4.7,
     patients: "2.7k+",
     success: "94%",
-    imageUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=priya",
+    imageUrl: "",
     schedule: {
       [day(1)]: ["09:00 AM", "10:30 AM", "12:00 PM"],
       [day(2)]: ["03:30 PM", "05:00 PM"],
@@ -135,7 +135,7 @@ const doctors = [
     rating: 4.4,
     patients: "3.1k+",
     success: "90%",
-    imageUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=robert",
+    imageUrl: "",
     schedule: {
       [day(1)]: ["11:00 AM", "01:00 PM"],
       [day(2)]: ["03:00 PM", "05:00 PM"],
@@ -156,7 +156,7 @@ const doctors = [
     rating: 4.9,
     patients: "2.4k+",
     success: "96%",
-    imageUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=lisa",
+    imageUrl: "",
     schedule: {
       [day(1)]: ["09:15 AM", "10:45 AM"],
       [day(2)]: ["02:00 PM", "04:00 PM"],
@@ -177,7 +177,7 @@ const doctors = [
     rating: 4.6,
     patients: "2.9k+",
     success: "93%",
-    imageUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=david",
+    imageUrl: "",
     schedule: {
       [day(1)]: ["10:00 AM", "11:30 AM"],
       [day(2)]: ["02:30 PM", "04:30 PM"],
@@ -198,7 +198,7 @@ const doctors = [
     rating: 4.7,
     patients: "1.9k+",
     success: "95%",
-    imageUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=rohan",
+    imageUrl: "",
     schedule: {
       [day(1)]: ["09:00 AM"],
       [day(2)]: ["11:00 AM"],
@@ -219,7 +219,7 @@ const doctors = [
     rating: 4.8,
     patients: "2.3k+",
     success: "97%",
-    imageUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=kavita",
+    imageUrl: "",
     schedule: {
       [day(1)]: ["09:30 AM"],
       [day(2)]: ["02:00 PM"],
@@ -240,7 +240,7 @@ const doctors = [
     rating: 4.5,
     patients: "2.1k+",
     success: "91%",
-    imageUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=sameer",
+    imageUrl: "",
     schedule: {
       [day(1)]: ["10:00 AM"],
       [day(2)]: ["03:00 PM"],
@@ -261,7 +261,7 @@ const doctors = [
     rating: 4.7,
     patients: "1.6k+",
     success: "96%",
-    imageUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=aditi",
+    imageUrl: "",
     schedule: {
       [day(1)]: ["12:00 PM"],
       [day(2)]: ["03:00 PM"],
@@ -282,7 +282,7 @@ const doctors = [
     rating: 4.6,
     patients: "2.2k+",
     success: "94%",
-    imageUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=neha",
+    imageUrl: "",
     schedule: {
       [day(1)]: ["09:00 AM"],
       [day(2)]: ["12:30 PM"],
@@ -303,7 +303,7 @@ const doctors = [
     rating: 4.4,
     patients: "1.3k+",
     success: "90%",
-    imageUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=ishaan",
+    imageUrl: "",
     schedule: {
       [day(1)]: ["01:00 PM"],
       [day(2)]: ["03:00 PM"],
@@ -324,7 +324,7 @@ const doctors = [
     rating: 4.8,
     patients: "2.6k+",
     success: "95%",
-    imageUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=virat",
+    imageUrl: "",
     schedule: {
       [day(1)]: ["10:00 AM"],
       [day(2)]: ["12:00 PM"],
@@ -345,7 +345,7 @@ const doctors = [
     rating: 4.7,
     patients: "3.4k+",
     success: "93%",
-    imageUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=jatin",
+    imageUrl: "",
     schedule: {
       [day(1)]: ["11:00 AM"],
       [day(2)]: ["03:30 PM"],
@@ -366,7 +366,7 @@ const doctors = [
     rating: 4.5,
     patients: "1.8k+",
     success: "92%",
-    imageUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=aarav",
+    imageUrl: "",
     schedule: {
       [day(1)]: ["09:45 AM"],
       [day(2)]: ["02:30 PM"],
@@ -387,7 +387,7 @@ const doctors = [
     rating: 4.7,
     patients: "2.0k+",
     success: "94%",
-    imageUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=megha",
+    imageUrl: "",
     schedule: {
       [day(1)]: ["11:00 AM"],
       [day(2)]: ["01:00 PM"],
@@ -408,7 +408,7 @@ const doctors = [
     rating: 4.8,
     patients: "2.3k+",
     success: "95%",
-    imageUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=helena",
+    imageUrl: "",
     schedule: {
       [day(1)]: ["10:00 AM"],
       [day(2)]: ["12:00 PM"],
@@ -429,7 +429,7 @@ const doctors = [
     rating: 4.6,
     patients: "2.9k+",
     success: "91%",
-    imageUrl: "https://api.dicebear.com/7.x/avataaars/svg?seed=kabir",
+    imageUrl: "",
     schedule: {
       [day(1)]: ["09:00 AM", "11:00 AM"],
       [day(2)]: ["02:00 PM"],
@@ -451,18 +451,34 @@ async function seed() {
 
     await mongoose.connect(process.env.MONGO_URI);
     console.log("✅ DB connected to database:", mongoose.connection.name);
-
     const sampleEmails = doctors.map((d) => d.email);
+
+    // Remember photos that were already uploaded, so reseeding keeps them
+    const existing = await Doctor.find(
+      { email: { $in: sampleEmails } },
+      "email imageUrl imagePublicId",
+    ).lean();
+    const keepPhoto = new Map(
+      existing
+        .filter((d) => d.imageUrl)
+        .map((d) => [
+          d.email,
+          { imageUrl: d.imageUrl, imagePublicId: d.imagePublicId || null },
+        ]),
+    );
+
     const removed = await Doctor.deleteMany({ email: { $in: sampleEmails } });
-    console.log(`🗑️  Cleared ${removed.deletedCount} previous sample doctors`);
+    console.log(`  Cleared ${removed.deletedCount} previous sample doctors`);
 
     const hashedPassword = await bcrypt.hash("Doctor@123", 10);
 
     const docs = doctors.map((d) => ({
       ...d,
+      ...(keepPhoto.get(d.email) || {}),
       password: hashedPassword,
       owner: "seed",
     }));
+    console.log(`  Kept photos for ${keepPhoto.size} doctors`);
 
     await Doctor.insertMany(docs);
     console.log(` Inserted ${docs.length} doctors successfully`);
