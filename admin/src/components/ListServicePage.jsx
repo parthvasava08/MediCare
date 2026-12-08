@@ -110,7 +110,7 @@ export default function ListServicePage({ apiBase }) {
 
     return arr;
   }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+   
   async function fetchServices() {
     try {
       const res = await fetch(`${API_BASE}/api/services`);
